@@ -1,3 +1,22 @@
 [
-  { "id": "actions", "title": "Действия" }
+  {
+    "id": "builder",
+    "title": "Конструктор"
+  },
+  {
+    "id": "builder-parts",
+    "title": "Компоненты конструктора"
+  },
+  {
+    "id": "properties",
+    "title": "Свойства виджета"
+  },
+  {
+    "id": "standard",
+    "title": "Стандартные"
+  },
+  {
+    "id": "sabydoc",
+    "title": "SabyDoc"
+  }
 ]

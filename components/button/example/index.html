@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Варианты содержимого кнопки</title>
+  <link rel="stylesheet" href="../../../foundations/ui-kit/tokens.css">
+  <link rel="stylesheet" href="../../../foundations/ui-kit/fonts/fonts.css">
+  <link rel="stylesheet" href="../../../foundations/ui-kit/components/button/button.css">
+  <style>
+    .demo { margin: var(--offset-offset_l); font-family: var(--font-font-family-default), sans-serif; color: var(--text-text-color); }
+    .demo .examples { display: flex; flex-wrap: wrap; align-items: center; gap: var(--offset-offset_l); }
+    .demo .export-content { display: inline-flex; align-items: center; gap: var(--offset-offset_s); }
+    .demo .count { font-weight: var(--font-font-weight-regular); }
+  </style>
+  <script defer src="button.js"></script>
+</head>
+<body class="demo">
+  <div class="examples">
+    <div role="button" tabindex="0" data-command="Сохранить" class="btn btn--filled btn--style-primary">Сохранить</div>
+    <div role="button" tabindex="0" data-command="Добавить" class="btn btn--outlined btn--style-secondary">
+      <span class="btn__icon" aria-hidden="true">&#xe9e2;</span><span class="btn__caption">Добавить</span>
+    </div>
+    <div role="button" tabindex="0" data-command="Экспортировать 12 файлов" aria-label="Экспортировать 12 файлов" class="btn btn--filled btn--style-primary">
+      <div class="export-content"><span>Экспортировать</span><span class="count">12</span></div>
+    </div>
+    <div role="button" aria-disabled="true" data-command="Удалить" class="btn btn--outlined btn--style-danger is-readonly">Удалить</div>
+  </div>
+  <p role="status" id="result"></p>
+</body>
+</html>

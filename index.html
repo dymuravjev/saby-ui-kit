@@ -1,20 +1,13 @@
 <!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Saby UI Kit</title>
-  <link rel="stylesheet" href="foundations/ui-kit/tokens.css">
-  <link rel="stylesheet" href="foundations/ui-kit/fonts/fonts.css">
-  <link rel="stylesheet" href="foundations/ui-kit/components/master-list/master-list.css">
-  <link rel="stylesheet" href="catalog/layout.css">
-  <script defer src="catalog/view.js"></script>
-</head>
-<body class="catalog">
-  <header><h1>Saby UI Kit</h1></header>
-  <div class="workspace">
-    <nav id="menu" aria-label="Разделы каталога"></nav>
-    <main id="panel" aria-live="polite"><p>Загрузка каталога…</p></main>
-  </div>
-</body>
-</html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saby UI Kit — каталог интерфейсов</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="foundations/ui-kit/tokens.css"><link rel="stylesheet" href="foundations/ui-kit/fonts/fonts.css">
+<link rel="stylesheet" href="foundations/ui-kit/components/master-list/master-list.css"><link rel="stylesheet" href="catalog/layout.css">
+<script defer src="catalog/lib/markdown-it.min.js"></script><script defer src="catalog/view.js"></script></head>
+<body class="catalog"><header class="mast"><a class="brand" href="#all"><span class="mark" aria-hidden="true">S</span>Saby UI Kit</a>
+<nav aria-label="Раздел сайта"><a href="#all">Компоненты</a><a href="#colors">Основы</a><a href="#gaps">Чего не хватает</a></nav>
+<a class="repo" href="https://github.com/dymuravjev/saby-ui-kit">GitHub ↗</a></header>
+<div class="workspace"><aside><button id="toggle" aria-expanded="false" aria-controls="side">Навигация по каталогу</button>
+<div id="side"><label class="search"><span>Поиск компонентов</span><input id="query" type="search" placeholder="Название или ID"></label><nav id="menu" aria-label="Список компонентов"></nav></div></aside>
+<main id="panel" tabindex="-1"><h1>Каталог компонентов</h1><p>Загрузка…</p></main></div></body></html>

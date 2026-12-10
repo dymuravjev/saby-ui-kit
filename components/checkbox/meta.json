@@ -1,0 +1,50 @@
+{
+  "id": "checkbox",
+  "title": "Чекбокс",
+  "section": "standard",
+  "status": "imported",
+  "summary": "Outlined, filled и ghost, третье состояние, подпись слева или справа.",
+  "gap": "Уточнить продуктовый эталон клавиатурного фокуса и подтвердить ограничения readOnly по видам.",
+  "source": {
+    "revision": "69177cfce249df9ef506da7a8d4aa762e4c24bd7",
+    "ranges": [
+      {
+        "group": "Паспорт",
+        "head": "Назначение и происхождение",
+        "start": 1,
+        "end": 8
+      },
+      {
+        "group": "HTML и подключение",
+        "head": "Подключение",
+        "start": 9,
+        "end": 17
+      },
+      {
+        "group": "HTML и подключение",
+        "head": "Разметка",
+        "start": 18,
+        "end": 32
+      },
+      {
+        "group": "Варианты и состояния",
+        "head": "Классы",
+        "start": 33,
+        "end": 68
+      },
+      {
+        "group": "Ограничения источника",
+        "head": "Значения без токена",
+        "start": 69,
+        "end": 79
+      },
+      {
+        "group": "HTML и подключение",
+        "head": "Пример",
+        "start": 80,
+        "end": 84
+      }
+    ],
+    "standalone": true
+  }
+}

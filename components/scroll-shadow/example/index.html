@@ -1,0 +1,7 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Тень прокрутки</title>
+<link rel="stylesheet" href="../../../foundations/ui-kit/tokens.css"><link rel="stylesheet" href="../../../foundations/ui-kit/fonts/fonts.css"><link rel="stylesheet" href="../../../foundations/ui-kit/components/scroll-shadow/scroll-shadow.css">
+<style>body{margin:24px;font:16px/1.5 var(--font-font-family-default),sans-serif}.scroll-shadow{height:170px;max-width:520px;overflow:auto;border:1px solid var(--border-unaccented_border-color)}li{padding:9px}</style>
+<script src="../../../foundations/ui-kit/components/scroll-shadow/scroll-shadow.js"></script></head><body>
+<p>Прокрутите список, чтобы увидеть тень у верхнего и нижнего края.</p>
+<div class="scroll-shadow" tabindex="0" aria-label="Пример прокручиваемого списка"><ol></ol></div>
+<script>const list=document.querySelector('ol');for(let i=1;i<=16;i++){const li=document.createElement('li');li.textContent='Строка списка';list.append(li)}ScrollShadow.mount(document.querySelector('.scroll-shadow'));</script></body></html>
