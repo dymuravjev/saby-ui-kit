@@ -135,6 +135,9 @@ async function render(){
  panel.append(tabs(options,tab,k=>'#'+key+(k==='preview'?'':'/'+k)));const host=node('div');panel.append(host);await component(item,tab,host);
  }catch(e){if(current===renderId)panel.append(node('p','Не удалось открыть материал. '+e.message))}
 }
-query.oninput=()=>renderMenu(location.hash.slice(1).split('/')[0]);
+query.oninput=()=>{
+ if(model)renderMenu(location.hash.slice(1).split('/')[0]);
+ if(matchMedia('(max-width:720px)').matches)toggle.setAttribute('aria-expanded',String(Boolean(query.value.trim())));
+};
 const toggle=document.querySelector('#toggle');toggle.onclick=()=>toggle.setAttribute('aria-expanded',toggle.getAttribute('aria-expanded')!=='true');
 resource('catalog/index.json',true).then(m=>{model=m;window.addEventListener('hashchange',render);render()}).catch(e=>panel.append(node('p',e.message)));

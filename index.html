@@ -5,9 +5,11 @@
 <link rel="stylesheet" href="foundations/ui-kit/tokens.css"><link rel="stylesheet" href="foundations/ui-kit/fonts/fonts.css">
 <link rel="stylesheet" href="foundations/ui-kit/components/master-list/master-list.css"><link rel="stylesheet" href="catalog/layout.css">
 <script defer src="catalog/lib/markdown-it.min.js"></script><script defer src="catalog/view.js"></script></head>
-<body class="catalog"><header class="mast"><a class="brand" href="#all"><span class="mark" aria-hidden="true">S</span>Saby UI Kit</a>
+<body class="catalog"><header class="mast">
+<input id="query" class="filter catalog-search" type="search" aria-label="Поиск компонентов" aria-controls="menu" placeholder="Поиск по названию или ID">
+<div class="mast-links">
 <nav aria-label="Раздел сайта"><a href="#all">Компоненты</a><a href="#colors">Основы</a><a href="#gaps">Чего не хватает</a></nav>
-<a class="repo" href="https://github.com/dymuravjev/saby-ui-kit">GitHub ↗</a></header>
+<a class="repo" href="https://github.com/dymuravjev/saby-ui-kit">GitHub ↗</a></div></header>
 <div class="workspace"><aside><button id="toggle" aria-expanded="false" aria-controls="side">Навигация по каталогу</button>
-<div id="side"><label class="search"><span>Поиск компонентов</span><input id="query" type="search" placeholder="Название или ID"></label><nav id="menu" aria-label="Список компонентов"></nav></div></aside>
+<div id="side"><nav id="menu" aria-label="Список компонентов"></nav></div></aside>
 <main id="panel" tabindex="-1"><h1>Каталог компонентов</h1><p>Загрузка…</p></main></div></body></html>
