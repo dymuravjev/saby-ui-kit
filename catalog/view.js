@@ -42,14 +42,6 @@ function renderMenu(id){
 }
 function title(crumb,name,lead,host=panel){host.append(node('div',crumb,'crumb'),node('h1',name));if(lead)host.append(node('p',lead,'lead'))}
 function tabs(options,current,href){const nav=node('nav','','navtabs');nav.setAttribute('aria-label','Разделы страницы');for(const [id,label] of Object.entries(options)){const a=link(label,href(id));if(id===current)a.setAttribute('aria-current','page');nav.append(a)}return nav}
-function overview(){
- title('Saby UI Kit','Каталог компонентов',model.items.length+' компонентов. Выберите компонент, чтобы открыть пример, варианты исполнения и правила сборки.');
- for(const section of model.sections){
-  const items=model.items.filter(i=>i.section===section.id);if(!items.length)continue;
-  const grid=node('div','','grid');for(const i of items){const a=link('','#'+i.id,'tile');a.append(node('b',i.title),node('span',i.summary));grid.append(a)}
-  panel.append(node('h2',section.title),grid);
- }
-}
 function frame(url,label){const f=node('iframe');f.title=label;f.src=url;return f}
 async function component(item,tab,host){
  const dir='components/'+item.id+'/',src=kit+dir;
@@ -122,11 +114,20 @@ async function basics(id,host){
  mode.onchange=filter.oninput=show;show();
 }
 async function render(){
- const current=++renderId;const [id='all',view='preview']=location.hash.slice(1).split('/');const key=id||'all';panel.replaceChildren();renderMenu(key);
+ const current=++renderId;
+ let [key,view='preview']=location.hash.slice(1).split('/');
+ if(!key || key==='all'){
+  query.value='';
+  const firstSection=model.sections.find(section=>model.items.some(item=>item.section===section.id));
+  key=model.items.find(item=>item.section===firstSection?.id)?.id;
+  view='preview';
+  if(key)history.replaceState(history.state,'','#'+key);
+ }
+ panel.replaceChildren();renderMenu(key);
  const family=key==='gaps'?'gaps':basicNames[key]?'colors':'all';
  for(const a of document.querySelectorAll('.mast nav a')){if(a.hash==='#'+family)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  document.querySelector('#toggle').setAttribute('aria-expanded','false');
- try{if(key==='all'){overview();return}
+ try{if(!key){panel.append(node('p','В каталоге пока нет компонентов.'));return}
  if(key==='gaps'){const body=node('div');panel.append(body);body.append(rich(await resource('rules/source-gaps.md'),'rules/source-gaps.md'));for(const a of body.querySelectorAll('a')){const m=a.pathname.match(/\/components\/([^/]+)\/README\.md$/);if(m)a.href='#'+m[1]+'/gaps'}return}
  if(basicNames[key]){title('Основы дизайн-системы',basicNames[key]);const body=node('div');panel.append(body);await basics(key,body);return}
  const item=model.items.find(i=>i.id===key);if(!item){title('Каталог','Страница не найдена');panel.append(link('Все компоненты','#all'));return}
