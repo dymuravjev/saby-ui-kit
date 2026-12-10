@@ -1,0 +1,47 @@
+name: Publish catalog to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - name: Validate component registry
+        run: node tools/catalog.mjs --check
+      - name: Assemble public site
+        run: |
+          mkdir -p "$RUNNER_TEMP/site/foundations/ui-kit"
+          cp -R index.html catalog components rules "$RUNNER_TEMP/site/"
+          cp foundations/*.md "$RUNNER_TEMP/site/foundations/"
+          cp -R foundations/tokens foundations/fonts "$RUNNER_TEMP/site/foundations/"
+          cp -R foundations/ui-kit/catalog foundations/ui-kit/components foundations/ui-kit/fonts foundations/ui-kit/tokens.css "$RUNNER_TEMP/site/foundations/ui-kit/"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish site
+        id: deployment
+        uses: actions/deploy-pages@v4
