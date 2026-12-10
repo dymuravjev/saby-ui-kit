@@ -1,0 +1,3 @@
+[submodule "foundations/ui-kit"]
+	path = foundations/ui-kit
+	url = https://github.com/MarieSmi/ui-kit.git
