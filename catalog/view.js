@@ -60,7 +60,7 @@ async function component(item,tab,host){
   else if(item.id==='scroll-shadow')host.append(frame(dir+'example/index.html','Тени краёв при прокрутке'));
   else host.append(node('p','У этой редакции пока нет отдельного примера.'));
   const links=node('p','','links');
-  if(item.source){links.append(link('Все образцы в исходном каталоге ↗',kit+'catalog/index.html#'+item.id),link('Исходные файлы ↗',github+dir+'README.md'));if(item.example && item.standalone)links.append(link('Демо MarieSmi ↗',src+'example/index.html'))}host.append(links);return;
+  if(item.source){links.append(link('Исходные файлы ↗',github+dir+'README.md'));if(item.example && item.standalone)links.append(link('Демо MarieSmi ↗',src+'example/index.html'))}host.append(links);return;
  }
  if(tab==='card'){host.append(rich(await resource(dir+'README.md'),dir+'README.md'));if(item.id==='button')host.append(details('Проектная спецификация кнопки на div',rich(await resource(dir+'project.md'),dir+'project.md')));return}
  if(tab==='gaps'){
